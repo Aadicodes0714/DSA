@@ -11,55 +11,28 @@
 class Solution {
 public:
     int pairSum(ListNode* head) {
-        // find middle node....
+        
+           vector<int> arr;
 
-        int maxsum = INT_MIN;
+           ListNode* curr= head;
 
-           ListNode* slow=head;
-                      ListNode* fast=head;
-           ListNode* prev;
+           while(curr!=NULL)
+           {
+             arr.push_back(curr->val);
+             curr=curr->next;
+           }
 
-            while(fast!=NULL && fast->next !=NULL)
-            {
-                slow=slow->next;
-                fast=fast->next->next;
-            }
+           int left=0;
+           int right=arr.size()-1;
+           int maximum=0;
 
-            prev=slow;
-            slow=slow->next;
-            prev->next=NULL;
+           while(left<right)
+           {
+               maximum=max(maximum, arr[left]+arr[right]);
+               left++;
+               right--;
+           }
 
-            // reverse the second half....
-
-
-        while(slow!=NULL)
-        {
-             ListNode *temp = slow-> next;
-             slow->next= prev;
-
-             prev=slow;
-             slow=temp;
-
-        }
-
-         // Apply 2 pointer approach...
-
-         ListNode *p1= head;
-         ListNode *p2= prev;
-
-         while(p2!=NULL)
-         {
-            int sum=p1->val+p2->val;
-
-            maxsum= max(sum,maxsum);
-
-            p1=p1->next;
-
-            p2=p2->next;
-
-         } 
-
-return maxsum;
-
+return maximum;
     }
 };
